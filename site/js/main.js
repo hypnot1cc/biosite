@@ -151,6 +151,10 @@ const presenceNote = document.querySelector("#presence-note");
 const presenceNoteMessage = document.querySelector("#presence-note-message");
 
 const statusNames = { online: "Online", idle: "Idle", dnd: "Do Not Disturb", offline: "Offline" };
+const bestFriendGroup = document.querySelector("#best-friend-group");
+const regularFriendGroup = document.querySelector("#regular-friend-group");
+const bestFriendList = document.querySelector("#best-friend-list");
+const bestFriendCount = document.querySelector("#best-friend-count");
 const friendList = document.querySelector("#friend-list");
 const friendCount = document.querySelector("#friend-count");
 const navFriendCount = document.querySelector("#nav-friend-count");
@@ -350,11 +354,15 @@ function createFriendCard(entry) {
 }
 
 function buildFriendList() {
-  if (!friendList) return;
+  if (!friendList || !bestFriendList) return;
+  if (bestFriendGroup) bestFriendGroup.hidden = false;
+  if (regularFriendGroup) regularFriendGroup.hidden = true;
+  bestFriendList.replaceChildren();
   friendList.replaceChildren();
   const records = friendEntries.map(createFriendCard);
   records.forEach((record) => {
-    friendList.append(record.item);
+    const targetList = record.entry.bestFriend ? bestFriendList : friendList;
+    targetList.append(record.item);
     if (validDiscordId(record.discordId)) {
       setFriendAvatar(record, {}, record.discordId);
       const cards = friendCardsById.get(record.discordId) || [];
@@ -362,9 +370,13 @@ function buildFriendList() {
       friendCardsById.set(record.discordId, cards);
     }
   });
-  const total = records.length;
-  if (friendCount) friendCount.textContent = String(total);
-  if (navFriendCount) navFriendCount.textContent = String(total);
+  const bestTotal = records.filter((record) => record.entry.bestFriend).length;
+  const friendTotal = records.length - bestTotal;
+  if (bestFriendGroup) bestFriendGroup.hidden = bestTotal === 0;
+  if (regularFriendGroup) regularFriendGroup.hidden = friendTotal === 0;
+  if (bestFriendCount) bestFriendCount.textContent = String(bestTotal);
+  if (friendCount) friendCount.textContent = String(friendTotal);
+  if (navFriendCount) navFriendCount.textContent = String(records.length);
   records.filter((record) => validDiscordId(record.discordId)).forEach(loadFriendPresence);
 }
 
@@ -467,7 +479,7 @@ async function loadFriendPresence(card) {
 function animatePanelElements(panel) {
   if (!panel) return;
   const elements = panel.classList.contains("friends-panel")
-    ? [panel.querySelector(".panel-kicker"), ...panel.querySelectorAll(".friend-list > li")]
+    ? [...panel.querySelectorAll(".panel-kicker, .friend-list > li")]
     : [...panel.children];
 
   elements.filter(Boolean).forEach((element, index) => {

@@ -89,11 +89,18 @@
           </section>
 
           <section class="page-panel friends-panel" id="panel-friends" role="tabpanel" aria-labelledby="tab-friends" tabindex="0" hidden>
-            <p class="panel-kicker">Friends <span id="friend-count">N/A</span></p>
-            <ul class="friend-list" id="friend-list"></ul>
+            <div class="friend-group" id="best-friend-group">
+              <p class="panel-kicker">Best friends <span id="best-friend-count">2</span></p>
+              <ul class="friend-list" id="best-friend-list"></ul>
+            </div>
+            <div class="friend-group" id="regular-friend-group" hidden>
+              <p class="panel-kicker">Friends <span id="friend-count">0</span></p>
+              <ul class="friend-list" id="friend-list"></ul>
+            </div>
           </section>
         </div>
       </section>
     </main>
   </body>
 </html>
+

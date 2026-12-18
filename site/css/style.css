@@ -205,6 +205,8 @@ button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .roblox-chip:hover, .roblox-chip:focus-visible { box-shadow: 0 0 22px rgba(255,255,255,.22), 0 9px 32px rgba(255,255,255,.1); }
 
 .friends-panel { padding-top: 1px; }
+.friend-group[hidden] { display: none; }
+.friend-group + .friend-group { margin-top: 32px; }
 .panel-kicker { display: flex; align-items: center; gap: 8px; margin: 0 0 17px; color: #a9a9ad; font-size: 15px; font-weight: 650; }
 .panel-kicker span { color: #99999e; font-size: 11px; }
 .friend-list { display: grid; max-width: 775px; gap: 0; margin: 0; padding: 0; list-style: none; }
