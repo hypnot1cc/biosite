@@ -211,10 +211,12 @@ button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .friend-list li { position: relative; display: flex; min-height: 102px; align-items: center; gap: 17px; padding: 11px 10px; border: 0; border-radius: 12px; background: transparent; transition: background-color .35s ease, transform .5s cubic-bezier(.2,.8,.2,1); }
 .friend-list li:hover { background: rgba(255,255,255,.045); transform: translateX(4px); }
 .friend-avatar-wrap { position: relative; width: 66px; height: 66px; flex: 0 0 66px; }
-.friend-avatar { position: relative; display: grid; width: 66px; height: 66px; place-items: center; overflow: hidden; border: 0; border-radius: 50%; background: #181818; color: #d3d3d3; font-size: 10px; font-weight: 650; }
+.friend-avatar { position: relative; z-index: 1; display: grid; width: 66px; height: 66px; place-items: center; overflow: hidden; border: 0; border-radius: 50%; background: #181818; color: #d3d3d3; font-size: 10px; font-weight: 650; }
 .friend-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
 .friend-avatar img[hidden] { display: none; }
-.friend-presence { position: absolute; right: -3px; bottom: -3px; width: 18px; height: 18px; border: 3px solid #0a0a0e; border-radius: 50%; background: #74767d; transition: background-color .4s ease, transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .4s ease; }
+.friend-decoration { position: absolute; z-index: 2; inset: -18%; width: 136%; height: 136%; object-fit: contain; pointer-events: none; }
+.friend-presence { position: absolute; z-index: 3; right: -3px; bottom: -3px; width: 18px; height: 18px; border: 3px solid #0a0a0e; border-radius: 50%; background: #74767d; transition: background-color .4s ease, transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .4s ease; }
+.friend-presence[hidden] { display: none; }
 .friend-presence[data-status="online"] { background: #43b581; box-shadow: 0 0 8px rgba(67,181,129,.45); }
 .friend-presence[data-status="idle"] { background: #faa61a; }
 .friend-presence[data-status="dnd"] { background: #f04747; }
@@ -225,6 +227,7 @@ button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .friend-meta-status a { color: #b0b0b4; text-decoration-color: rgba(176,176,180,.45); text-underline-offset: 2px; transition: color .2s ease, text-decoration-color .2s ease; }
 .friend-meta-status a:hover { color: #fff; text-decoration-color: currentColor; }
 .friend-description { margin: 1px 0 0; color: #aaa8b5; font-size: 14px; line-height: 1.45; overflow-wrap: anywhere; }
+.friend-description[hidden] { display: none; }
 .friend-unavailable { color: #777980; font-size: 10px; line-height: 1.35; }
 .friend-unavailable a { color: #a2a2a6; text-underline-offset: 2px; }
 .friend-open { display: grid; width: 30px; height: 30px; flex: 0 0 30px; place-items: center; border: 1px solid transparent; border-radius: 50%; background: transparent; color: #929298; opacity: .7; transition: color .25s ease, background .25s ease, transform .35s cubic-bezier(.2,.8,.2,1), opacity .25s ease; }
@@ -284,3 +287,4 @@ button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
   .nav-indicator { transition-duration: 760ms !important; }
   .social-preview .social-preview-profile, .social-preview .social-stat, .social-preview .social-profile-link { animation: none !important; }
 }
+

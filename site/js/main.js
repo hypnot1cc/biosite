@@ -259,6 +259,16 @@ function validDiscordId(value) {
   return /^\d{17,20}$/.test(String(value || "").trim());
 }
 
+function syncFriendMeta(card) {
+  const fields = [card.discordName, card.username, card.status]
+    .filter((field) => !field.hidden && field.textContent.trim());
+  card.meta.replaceChildren();
+  fields.forEach((field, index) => {
+    if (index) card.meta.append(document.createTextNode(" · "));
+    card.meta.append(field);
+  });
+}
+
 function createFriendCard(entry) {
   const discordId = String(entry.discordId || "").trim();
   const item = document.createElement("li");
@@ -267,36 +277,52 @@ function createFriendCard(entry) {
   const avatar = document.createElement("span");
   avatar.className = "friend-avatar";
   const fallback = document.createElement("span");
-  fallback.textContent = "N/A";
+  fallback.textContent = (entry.nickname?.trim() || "Friend").charAt(0).toUpperCase();
   const image = document.createElement("img");
   image.alt = "";
   image.hidden = true;
+  if (entry.avatarUrl) {
+    image.onload = () => { image.hidden = false; fallback.hidden = true; };
+    image.onerror = () => { image.hidden = true; fallback.hidden = false; };
+    image.src = entry.avatarUrl;
+    image.alt = `${entry.nickname?.trim() || "Friend"} avatar`;
+  }
   avatar.append(fallback, image);
+  const decoration = document.createElement("img");
+  decoration.className = "friend-decoration";
+  decoration.alt = "";
+  decoration.setAttribute("aria-hidden", "true");
+  if (entry.decorationUrl) decoration.src = entry.decorationUrl;
   const dot = document.createElement("span");
   dot.className = "friend-presence";
   dot.dataset.status = "offline";
   dot.title = "Discord status unavailable";
-  avatarWrap.append(avatar, dot);
+  dot.hidden = !validDiscordId(discordId);
+  avatarWrap.append(avatar, decoration, dot);
 
   const copy = document.createElement("span");
   copy.className = "friend-copy";
   const nickname = document.createElement("strong");
-  nickname.textContent = entry.nickname?.trim() || "N/A";
+  nickname.textContent = entry.nickname?.trim() || entry.discordName?.trim() || "N/A";
   const meta = document.createElement("span");
   meta.className = "friend-meta";
   const discordName = document.createElement("span");
   discordName.className = "friend-discord-name";
-  discordName.textContent = "N/A";
+  discordName.textContent = entry.discordName?.trim() || "";
+  discordName.hidden = !discordName.textContent;
   const username = document.createElement("span");
   username.className = "friend-username";
-  username.textContent = "@N/A";
+  const configuredUsername = entry.username?.trim() || "";
+  username.textContent = configuredUsername && !configuredUsername.startsWith("@") ? `@${configuredUsername}` : configuredUsername;
+  username.hidden = !username.textContent;
   const status = document.createElement("span");
   status.className = "friend-meta-status";
-  status.textContent = "N/A";
-  meta.append(discordName, document.createTextNode(" · "), username, document.createTextNode(" · "), status);
+  status.textContent = "";
+  status.hidden = true;
   const description = document.createElement("span");
   description.className = "friend-description";
-  description.textContent = entry.description?.trim() || "N/A";
+  description.textContent = entry.description?.trim() || "";
+  description.hidden = !description.textContent;
   const unavailable = document.createElement("span");
   unavailable.className = "friend-unavailable";
   unavailable.hidden = true;
@@ -308,6 +334,7 @@ function createFriendCard(entry) {
   lanyardLink.textContent = "Lanyard";
   unavailable.append(lanyardLink, ".");
   copy.append(nickname, meta, description, unavailable);
+  syncFriendMeta({ meta, discordName, username, status });
 
   const open = document.createElement("a");
   open.className = "friend-open";
@@ -319,7 +346,7 @@ function createFriendCard(entry) {
   open.hidden = !validDiscordId(discordId);
   item.append(avatarWrap, copy, open);
 
-  return { item, entry, discordId, image, fallback, dot, nickname, discordName, username, status, description, unavailable };
+  return { item, entry, discordId, image, fallback, dot, nickname, meta, discordName, username, status, description, unavailable };
 }
 
 function buildFriendList() {
@@ -335,9 +362,9 @@ function buildFriendList() {
       friendCardsById.set(record.discordId, cards);
     }
   });
-  const total = records.filter((record) => validDiscordId(record.discordId)).length;
-  if (friendCount) friendCount.textContent = total ? String(total) : "N/A";
-  if (navFriendCount) navFriendCount.textContent = total ? String(total) : "N/A";
+  const total = records.length;
+  if (friendCount) friendCount.textContent = String(total);
+  if (navFriendCount) navFriendCount.textContent = String(total);
   records.filter((record) => validDiscordId(record.discordId)).forEach(loadFriendPresence);
 }
 
@@ -365,13 +392,18 @@ function paintFriendPresence(discordId, presence, animate = false) {
   for (const card of friendCardsById.get(discordId) || []) {
     card.nickname.textContent = card.entry.nickname?.trim() || display;
     card.discordName.textContent = display;
+    card.discordName.hidden = false;
     card.username.textContent = user.username ? `@${user.username}` : "@N/A";
+    card.username.hidden = !user.username;
     card.status.textContent = statusNames[status];
+    card.status.hidden = false;
     card.dot.dataset.status = status;
     card.dot.title = `Discord status: ${statusNames[status]}`;
     card.description.textContent = card.entry.description?.trim() || "N/A";
+    card.description.hidden = !card.description.textContent;
     card.unavailable.hidden = true;
     setFriendAvatar(card, user, discordId);
+    syncFriendMeta(card);
     if (animate && !reducedMotion.matches && typeof card.item.animate === "function") {
       card.item.animate(
         [{ opacity: .35, transform: "translateY(12px) scale(.99)" }, { opacity: 1, transform: "translateY(0) scale(1)" }],
@@ -423,7 +455,10 @@ async function loadFriendPresence(card) {
   } catch {
     for (const friend of friendCardsById.get(card.discordId) || []) {
       friend.discordName.textContent = "Unavailable";
-      friend.status.textContent = "N/A";
+      friend.discordName.hidden = false;
+      friend.status.textContent = "";
+      friend.status.hidden = true;
+      syncFriendMeta(friend);
       friend.unavailable.hidden = false;
     }
   }
@@ -642,3 +677,4 @@ if (discordId && /^\d+$/.test(discordId)) {
   loadPresence();
   if (monitoredDiscordIds.length) connectPresenceSocket();
 }
+
