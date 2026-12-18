@@ -12,9 +12,10 @@ async function loadViewCount() {
     if (!Number.isFinite(count)) throw new Error("Visitor count was missing");
 
     viewCount.textContent = new Intl.NumberFormat().format(count);
-    viewCounter.hidden = false;
+    viewCounter.title = "Unique site visitors";
   } catch {
-    viewCounter.hidden = true;
+    viewCount.textContent = "0";
+    viewCounter.title = "Visitor count will update when the counter service is available";
   }
 }
 
