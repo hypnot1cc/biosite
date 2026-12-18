@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="css/style.css" />
     <script src="js/friends.js" defer></script>
     <script src="js/socials.js" defer></script>
+    <script src="js/view-counter.js" defer></script>
     <script src="js/spotify-canvas.js" defer></script>
     <script src="js/main.js" defer></script>
   </head>
@@ -19,6 +20,10 @@
     <video class="background-video" id="background-video" autoplay muted loop playsinline aria-hidden="true"></video>
     <video class="background-video spotify-canvas" id="spotify-canvas" autoplay muted loop playsinline aria-hidden="true"></video>
     <video class="canvas-color-sampler" id="canvas-color-sampler" muted playsinline aria-hidden="true"></video>
+    <div class="view-counter" id="view-counter" aria-label="Unique site visitors" title="Unique site visitors" hidden>
+      <img src="assets/icons/eye.svg" alt="" aria-hidden="true" />
+      <span id="view-count" aria-live="polite" aria-atomic="true">0</span>
+    </div>
     <header class="site-header">
       <nav class="site-nav" aria-label="Profile sections" role="tablist">
         <span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>
