@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="rgb(6, 6, 6)" />
+    <meta name="description" content="N/A" />
+    <title>N/A</title>
+    <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://rsms.me" crossorigin />
+    <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/friends.js" defer></script>
+    <script src="js/socials.js" defer></script>
+    <script src="js/spotify-canvas.js" defer></script>
+    <script src="js/main.js" defer></script>
+  </head>
+  <body>
+    <video class="background-video" id="background-video" autoplay muted loop playsinline aria-hidden="true"></video>
+    <video class="background-video spotify-canvas" id="spotify-canvas" autoplay muted loop playsinline aria-hidden="true"></video>
+    <video class="canvas-color-sampler" id="canvas-color-sampler" muted playsinline aria-hidden="true"></video>
+    <header class="site-header">
+      <nav class="site-nav" aria-label="Profile sections" role="tablist">
+        <span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>
+        <button class="nav-tab is-active" id="tab-home" type="button" role="tab" aria-selected="true" aria-controls="panel-home" data-tab="home">
+          <img src="assets/icons/home.svg" alt="" /> <span>Home</span>
+        </button>
+        <button class="nav-tab" id="tab-friends" type="button" role="tab" aria-selected="false" aria-controls="panel-friends" data-tab="friends">
+          <img src="assets/icons/friends.svg" alt="" /> <span>Friends</span><sup id="nav-friend-count">N/A</sup>
+        </button>
+      </nav>
+    </header>
+
+    <main class="page-shell">
+      <section class="profile" aria-label="N/A profile" data-discord-id="1534188479158812773">
+        <header class="profile-header">
+          <div class="avatar" id="avatar" role="img" aria-label="Discord avatar">
+            <span id="avatar-placeholder">N/A</span>
+            <img id="discord-avatar" alt="" hidden />
+            <img class="avatar-decoration" src="https://discord-decoration.art/decorations/angry.png" alt="" aria-hidden="true" />
+            <span class="status-badge status-unknown" id="discord-status-badge" aria-hidden="true"></span>
+          </div>
+          <div class="profile-identity">
+            <h1 id="discord-display-name">N/A</h1>
+            <p class="profile-meta">
+              <span id="discord-username">@N/A</span>
+              <span class="local-time" aria-label="Your local time">
+                <img src="assets/icons/clock.svg" alt="" />
+                <time id="local-time">--:--</time>
+                <span id="local-timezone"></span>
+              </span>
+              <span class="visually-hidden" id="discord-status" aria-live="polite">N/A</span>
+            </p>
+          </div>
+          <aside class="spotify-track" id="spotify-track" aria-live="polite" aria-atomic="true" hidden>
+            <img class="spotify-track-cover" id="spotify-track-cover" alt="" hidden />
+            <div class="spotify-track-copy">
+              <span class="spotify-track-label"><img src="assets/icons/music-note.svg" alt="" /> Listening to Spotify</span>
+              <strong id="spotify-track-title">N/A</strong>
+              <span id="spotify-track-artist">N/A</span>
+              <div class="spotify-track-timeline" id="spotify-track-timeline" hidden>
+                <div class="spotify-track-progress" id="spotify-track-progress" role="progressbar" aria-label="Spotify song progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                  <span id="spotify-track-progress-fill"></span>
+                </div>
+                <div class="spotify-track-time-labels">
+                  <time id="spotify-track-elapsed">0:00</time>
+                  <time id="spotify-track-duration">0:00</time>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </header>
+        <p class="presence-note" id="presence-note" hidden><span id="presence-note-message">Join the</span> <a href="https://discord.gg/lanyard" target="_blank" rel="noreferrer">Lanyard Discord server</a> <span>to enable live status.</span></p>
+
+        <div class="panels">
+          <section class="page-panel home-panel" id="panel-home" role="tabpanel" aria-labelledby="tab-home" tabindex="0">
+            <p>Hi! I'm hypno, I'm 15 and this is my bio site! I mostly develop games on ROBLOX.</p>
+            <p class="social-sentence">Find me on
+              <a class="inline-chip social-chip tiktok-chip" data-social="tiktok" target="_blank" rel="noopener noreferrer" aria-disabled="true">
+                <img src="assets/icons/tiktok.svg" alt="" />TikTok
+              </a>,
+              <a class="inline-chip social-chip instagram-chip" data-social="instagram" target="_blank" rel="noopener noreferrer" aria-disabled="true">
+                <img src="assets/icons/photo.svg" alt="" />Instagram
+              </a> &amp;
+              <a class="inline-chip social-chip roblox-chip" data-social="roblox" target="_blank" rel="noopener noreferrer" aria-disabled="true">
+                <img src="assets/icons/roblox.svg" alt="" />Roblox
+              </a>.
+            </p>
+          </section>
+
+          <section class="page-panel friends-panel" id="panel-friends" role="tabpanel" aria-labelledby="tab-friends" tabindex="0" hidden>
+            <p class="panel-kicker">Friends <span id="friend-count">N/A</span></p>
+            <ul class="friend-list" id="friend-list"></ul>
+          </section>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
