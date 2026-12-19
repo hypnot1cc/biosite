@@ -202,15 +202,15 @@ window.setInterval(updateSpotifyTimeline, 1000);
 function updateLocalClock() {
   if (!localTime || !localTimezone) return;
   const now = new Date();
+  const gmtPlusTwo = new Date(now.getTime() + 2 * 60 * 60 * 1000);
   localTime.textContent = new Intl.DateTimeFormat(undefined, {
     hour: "numeric",
     minute: "2-digit",
-  }).format(now);
-  localTime.dateTime = now.toISOString();
-  localTimezone.textContent = new Intl.DateTimeFormat(undefined, {
-    timeZoneName: "short",
-  }).formatToParts(now).find((part) => part.type === "timeZoneName")?.value || "";
-  localTime.title = `Your local time · ${Intl.DateTimeFormat().resolvedOptions().timeZone}`;
+    timeZone: "UTC",
+  }).format(gmtPlusTwo);
+  localTime.dateTime = `${gmtPlusTwo.toISOString().slice(0, -1)}+02:00`;
+  localTimezone.textContent = "GMT+2";
+  localTime.title = "Your time zone · GMT+2";
 }
 
 updateLocalClock();
