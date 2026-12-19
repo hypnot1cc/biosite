@@ -1,7 +1,6 @@
 const viewCounter = document.querySelector("#view-counter");
 const viewCount = document.querySelector("#view-count");
 const viewCounterUrl = new URL("https://counterapi.com/api/hypnot1cc-biosite/view/homepage");
-viewCounterUrl.searchParams.set("unique", "true");
 
 async function loadViewCount() {
   try {
@@ -12,7 +11,7 @@ async function loadViewCount() {
     if (!Number.isFinite(count)) throw new Error("Visitor count was missing");
 
     viewCount.textContent = new Intl.NumberFormat().format(count);
-    viewCounter.title = "Unique site visitors";
+    viewCounter.title = "Total site views";
   } catch {
     viewCount.textContent = "0";
     viewCounter.title = "Visitor count will update when the counter service is available";
